@@ -51,15 +51,17 @@ PROMPTS = {
 # ------------------------------------------------------------------------------
 
 TEST_INPUT = """
-Project: CRM Platform Upgrade
-- Phase 2 development is 90% complete
-- Integration testing began Monday, no blockers reported
-- Go-live is scheduled for April 25
-- Vendor delivered final API documentation last week
-- Team capacity is stable, all resources confirmed through go-live
-- Budget is tracking within approved limits
-- Stakeholder sign-off on UAT plan received from business leads
+- Project team met on Thursday
+- Several items discussed related to timeline
+- Some concern raised about resource availability in Q2
+- Conversations ongoing with the business unit
+- Next steps to be confirmed
+- Leadership aware of the situation
 """
+
+
+
+
 
 # ------------------------------------------------------------------------------
 # Main
