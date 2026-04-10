@@ -80,7 +80,7 @@ This prototype uses Anthropic's Claude API (`claude-haiku-4-5`).
 
 ## Walkthrough Video
 
-*Link to be added after recording.*
+[Watch the walkthrough on YouTube](https://youtu.be/UWBYJFclRSo)
 
 ---
 
