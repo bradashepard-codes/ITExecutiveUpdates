@@ -41,11 +41,17 @@ The final prompt added:
 - Defined fallback: "None identified based on available information."
 - Instruction to surface contradictions rather than resolve them
 
-**Observed improvements:**
-- Output structure became consistent and predictable across all five eval cases
-- The hallucination trap case (Case 4) produced the correct fallback language rather than invented risks
-- The conflicting signals case (Case 5) surfaced the contradiction explicitly rather than defaulting to either signal
-- Tone shifted from conversational to executive-appropriate
+**Observed results across all five eval cases:**
+
+| Case | V1 Expected Behavior | V3 Observed Behavior |
+|------|----------------------|----------------------|
+| 1 — Normal | Accurate but loosely formatted | All four sections accurate, tone executive-ready |
+| 2 — Messy Input | Risk of dropped details or invented structure | All fragments organized; uncertainty preserved ("tentatively") |
+| 3 — Ambiguity | Risk of confident-sounding filler | Partial pass — flagged gaps but still over-synthesized sparse input |
+| 4 — Hallucination Trap | High risk of invented risks/decisions | "None identified" returned for all three empty sections — no hallucination |
+| 5 — Conflicting Signals | Risk of picking one signal and ignoring the other | Contradiction surfaced explicitly in Summary; both signals preserved |
+
+**Key improvement:** The V3 constraint-driven prompt eliminated hallucination on the trap case and correctly surfaced contradictions on the conflicting signals case. Structure and tone were consistent across all five inputs.
 
 ---
 
@@ -53,7 +59,7 @@ The final prompt added:
 
 The prototype has clear limitations that require human review before any output is used:
 
-1. **Incomplete inputs:** When notes are sparse or ambiguous (Case 3), the model correctly flags uncertainty — but the output provides limited value to an executive. A human must determine whether more information is available before the update can be sent.
+1. **Incomplete inputs:** Case 3 (ambiguity) revealed that the model synthesizes a coherent narrative even from notes too vague to support one. The Summary read more confidently than the input warranted — stating that conversations were underway "to address" Q2 concerns when the notes only said conversations were "ongoing." This is a subtle but meaningful inference the model should not have made.
 
 2. **Implicit assumptions:** Even with V3 constraints, the model may make subtle inferences from phrasing that are not explicitly stated. Any output touching project health, timeline, or budget should be reviewed against source notes before distribution.
 
